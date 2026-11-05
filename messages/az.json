@@ -114,7 +114,27 @@
     "statYearsActive": "İl Təcrübə",
     "statGraduates": "Məzunlar",
     "statPartnerUnis": "Partnyor Universitetlər",
-    "statCountries": "Ölkələr"
+    "statCountries": "Ölkələr",
+    "teamEyebrow": "Komandamız",
+    "teamTitle": "Arxanızda duran insanlar",
+    "teamDesc": "İmtahan hazırlığından xaricdə qəbula qədər hər addımda sizinlə işləyən müəllim və mütəxəssislərimizlə tanış olun.",
+    "teamRoles": {
+      "bextiyar-necefov": "Təsisçi və baş icraçı direktor",
+      "esmer-memmedova": "İcraçı direktor",
+      "natavan-emikisiyeva": "Xaricdə təhsil üzrə şöbə müdiri",
+      "kamran-huseynov": "İngilis dili tədrisi şöbəsinin müdiri / Baş müəllim",
+      "aynur-huseynova": "SAT, CSCA və YÖS tədrisi şöbəsinin müdiri / Baş müəllim",
+      "huseyn-huseynov": "CSCA Riyaziyyat və Fizika müəllimi",
+      "elekber-serbetov": "CSCA Kimya müəllimi",
+      "elisefa-mahmudov": "Alman dili müəllimi",
+      "resad-nuriyev": "Alman dili müəllimi",
+      "ayse-memmedli": "General English, Pre IELTS və Kids müəllimi",
+      "leyla-rehimova": "İngilis dili, IELTS, TOEFL və Duolingo müəllimi",
+      "lale-kazimli": "General English müəllimi",
+      "cavid-emirov": "Almaniyada təhsil və iş üzrə mütəxəssis",
+      "aytac-cebiyeva": "Kurs koordinatoru",
+      "sine-ehmedova": "Təmizlik mütəxəssisi"
+    }
   },
   "Contact": {
     "title1": "Bizimlə",

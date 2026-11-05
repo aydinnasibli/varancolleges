@@ -1,6 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Map from "@/components/ui/Map";
+import Team from "@/components/sections/Team";
 import { Link } from "@/i18n/routing";
 import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -127,6 +128,8 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
+
+      <Team />
 
       {/* Map Section */}
       <section className="py-20 bg-surface border-t border-border relative">

@@ -114,7 +114,27 @@
     "statYearsActive": "Years Active",
     "statGraduates": "Graduates",
     "statPartnerUnis": "Partner Universities",
-    "statCountries": "Countries"
+    "statCountries": "Countries",
+    "teamEyebrow": "Our Team",
+    "teamTitle": "The people behind your progress",
+    "teamDesc": "Meet the teachers and advisors who work with you at every step, from exam preparation to admission abroad.",
+    "teamRoles": {
+      "bextiyar-necefov": "Founder & CEO",
+      "esmer-memmedova": "Executive Director",
+      "natavan-emikisiyeva": "Head of Study Abroad",
+      "kamran-huseynov": "Head of English Department / Senior Teacher",
+      "aynur-huseynova": "Head of SAT, CSCA & YÖS Department / Senior Teacher",
+      "huseyn-huseynov": "CSCA Mathematics & Physics Teacher",
+      "elekber-serbetov": "CSCA Chemistry Teacher",
+      "elisefa-mahmudov": "German Teacher",
+      "resad-nuriyev": "German Teacher",
+      "ayse-memmedli": "General English, Pre-IELTS & Kids Teacher",
+      "leyla-rehimova": "English, IELTS, TOEFL & Duolingo Teacher",
+      "lale-kazimli": "General English Teacher",
+      "cavid-emirov": "Study & Work in Germany Specialist",
+      "aytac-cebiyeva": "Course Coordinator",
+      "sine-ehmedova": "Cleaning Specialist"
+    }
   },
   "Contact": {
     "title1": "Contact",
