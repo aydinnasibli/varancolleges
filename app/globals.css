@@ -227,6 +227,8 @@
 
   .math-content ol {
     list-style: decimal outside;
+    /* room for wide markers such as "(iii)" */
+    padding-inline-start: 2.25em;
   }
 
   .math-content li {
@@ -236,7 +238,47 @@
   .math-content li::marker {
     color: inherit;
   }
+
+  /* Tables pasted from Word / Docs. The wrapper scrolls on narrow screens so
+     the page itself never scrolls sideways. */
+  .math-content .math-table {
+    white-space: normal;
+    max-width: 100%;
+    overflow-x: auto;
+    margin-block: 0.75em;
+  }
+
+  .math-content table {
+    border-collapse: collapse;
+    /* data reads tighter than the 1.7 passage leading */
+    line-height: 1.45;
+  }
+
+  .math-content th,
+  .math-content td {
+    border: 1px solid color-mix(in oklab, currentColor 25%, transparent);
+    padding: 0.4em 0.75em;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .math-content th {
+    font-weight: 600;
+  }
 }
+
+/* List markers "a)" and "(a)" pasted from Word: <ol type="a)"> and
+   <ol type="(a)">, mapped to these by MathRenderer */
+@counter-style vc-decimal-paren { system: extends decimal; suffix: ") "; }
+@counter-style vc-lower-alpha-paren { system: extends lower-alpha; suffix: ") "; }
+@counter-style vc-upper-alpha-paren { system: extends upper-alpha; suffix: ") "; }
+@counter-style vc-lower-roman-paren { system: extends lower-roman; suffix: ") "; }
+@counter-style vc-upper-roman-paren { system: extends upper-roman; suffix: ") "; }
+@counter-style vc-decimal-wrap { system: extends decimal; prefix: "("; suffix: ") "; }
+@counter-style vc-lower-alpha-wrap { system: extends lower-alpha; prefix: "("; suffix: ") "; }
+@counter-style vc-upper-alpha-wrap { system: extends upper-alpha; prefix: "("; suffix: ") "; }
+@counter-style vc-lower-roman-wrap { system: extends lower-roman; prefix: "("; suffix: ") "; }
+@counter-style vc-upper-roman-wrap { system: extends upper-roman; prefix: "("; suffix: ") "; }
 
 @layer utilities {
   .section-padding {

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { createQuestion, updateQuestion } from "@/app/actions/question-admin";
 import { uploadImage } from "@/app/actions/upload-image";
 import { toast } from "sonner";
+import { htmlToContent, textToContent } from "@/lib/paste/content";
 import { Loader2, Upload, X, Info, Eye, EyeOff, PenLine, ListChecks } from "lucide-react";
 import Image from "next/image";
 
@@ -61,61 +62,47 @@ function insertAtCursor(
   });
 }
 
-// A "fake" list line: Word/PDF bullets arrive as plain text, not as <li>
-const BULLET_LINE = /^[ \t\u00a0]*(?:[•·◦▪‣∙*-]|o(?=\t))[ \t\u00a0]+(.+)$/;
-const NUMBERED_LINE = /^[ \t\u00a0]*\d+[.)][ \t\u00a0]+(.+)$/;
+// Paste from Word / Google Docs / the web / PDFs, cleaned into the stored
+// content format (see lib/paste/content.ts). Inserted with execCommand so the
+// browser's undo (Cmd+Z) still works and React sees a normal input event.
+function handleCleanPaste(
+  e: React.ClipboardEvent<HTMLTextAreaElement | HTMLInputElement>,
+  singleLine: boolean
+) {
+  const html = e.clipboardData.getData("text/html");
+  const text = e.clipboardData.getData("text/plain");
+  if (!html && !text) return;
+  e.preventDefault();
 
-// Turn runs of "• item" / "1. item" lines into real <ul>/<ol> markup
-function groupBulletLines(text: string): string {
-  const out: string[] = [];
-  let open: "ul" | "ol" | null = null;
+  const result = html
+    ? htmlToContent(html, { singleLine })
+    : { content: textToContent(text, { singleLine }), droppedImages: 0, droppedEquations: 0 };
 
-  for (const line of text.split("\n")) {
-    const bullet = line.match(BULLET_LINE);
-    const numbered = bullet ? null : line.match(NUMBERED_LINE);
-    const wanted = bullet ? "ul" : numbered ? "ol" : null;
-
-    if (!wanted) {
-      if (open) out.push(`</${open}>`);
-      open = null;
-      out.push(line);
-      continue;
+  const el = e.currentTarget;
+  if (result.content) {
+    el.focus();
+    if (!document.execCommand("insertText", false, result.content)) {
+      el.setRangeText(result.content, el.selectionStart ?? el.value.length, el.selectionEnd ?? el.value.length, "end");
+      el.dispatchEvent(new Event("input", { bubbles: true }));
     }
-    if (open !== wanted) {
-      if (open) out.push(`</${open}>`);
-      out.push(`<${wanted}>`);
-      open = wanted;
-    }
-    out.push(`<li>${(bullet ?? numbered)![1].trim()}</li>`);
   }
-  if (open) out.push(`</${open}>`);
 
-  return out.join("\n");
+  if (result.droppedEquations) {
+    toast.warning(
+      `${result.droppedEquations} tənlik yapışdırıla bilmədi — onu “Tənlik” düyməsi ilə əlavə edin.`
+    );
+  }
+  if (result.droppedImages) {
+    toast.warning(
+      `${result.droppedImages} şəkil yapışdırıla bilmədi — şəkli “Şəkil yüklə” ilə əlavə edin.`
+    );
+  }
 }
 
-// Shared Word HTML stripper — keeps <u>, <strong>, <em> and list structure,
-// and converts the remaining blocks to newlines
-function stripWordHtml(html: string): string {
-  function extractFormatted(node: Node): string {
-    if (node.nodeType === Node.TEXT_NODE) return node.textContent || "";
-    if (node.nodeType !== Node.ELEMENT_NODE) return "";
-    const el = node as HTMLElement;
-    const tag = el.tagName.toLowerCase();
-    const inner = Array.from(el.childNodes).map(extractFormatted).join("");
-    if (tag === "u") return `<u>${inner}</u>`;
-    if (tag === "strong" || tag === "b") return `<strong>${inner}</strong>`;
-    if (tag === "em" || tag === "i") return `<em>${inner}</em>`;
-    // Real lists keep their structure — MathRenderer knows <ul>/<ol>/<li>
-    if (tag === "li") return `\n<li>${inner.replace(/\s+/g, " ").trim()}</li>`;
-    if (tag === "ul" || tag === "ol") return `\n<${tag}>${inner}\n</${tag}>\n`;
-    const block = ["p", "div", "br", "tr", "h1", "h2", "h3", "h4", "h5", "h6"];
-    return block.includes(tag) ? `${inner}\n` : inner;
-  }
-  const div = document.createElement("div");
-  div.innerHTML = html;
-  const text = extractFormatted(div).replace(/\n{3,}/g, "\n\n");
-  return groupBulletLines(text).trimEnd();
-}
+const pasteMultiline = (e: React.ClipboardEvent<HTMLTextAreaElement | HTMLInputElement>) =>
+  handleCleanPaste(e, false);
+const pasteSingleLine = (e: React.ClipboardEvent<HTMLTextAreaElement | HTMLInputElement>) =>
+  handleCleanPaste(e, true);
 
 // Small preview toggle component
 function PreviewToggle({ content, label }: { content: string; label: string }) {
@@ -327,39 +314,6 @@ export default function QuestionForm({ examId, initialData, defaultSection, defa
 
   const close = () => setActiveEditor(null);
 
-  function makePasteHandler(
-    ref: React.RefObject<HTMLTextAreaElement | HTMLInputElement | null>,
-    currentValue: string,
-    setValue: (v: string) => void
-  ) {
-    return (e: React.ClipboardEvent<HTMLTextAreaElement | HTMLInputElement>) => {
-      const html = e.clipboardData.getData("text/html");
-      const text = e.clipboardData.getData("text/plain");
-      if (!html && !text) return;
-      e.preventDefault();
-      // Bullets come as <li> from Word/Docs but as plain "• item" lines from
-      // PDFs and plain-text sources — both become real list markup
-      const cleaned = html ? stripWordHtml(html) : groupBulletLines(text).trimEnd();
-      const el = ref.current;
-      if (el) {
-        const start = (el as HTMLInputElement).selectionStart ?? currentValue.length;
-        const end = (el as HTMLInputElement).selectionEnd ?? currentValue.length;
-        const next = currentValue.substring(0, start) + cleaned + currentValue.substring(end);
-        setValue(next);
-        requestAnimationFrame(() => {
-          (el as HTMLInputElement).selectionStart = (el as HTMLInputElement).selectionEnd = start + cleaned.length;
-          el.focus();
-        });
-      } else {
-        setValue(currentValue + cleaned);
-      }
-    };
-  }
-
-  const handlePassagePaste = makePasteHandler(passageRef, passageText, setPassageText);
-  const handleQuestionPaste = makePasteHandler(questionRef, questionText, setQuestionText);
-  const handleExplanationPaste = makePasteHandler(explanationRef, explanation, setExplanation);
-
   return (
     <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       {/* Main content */}
@@ -420,7 +374,7 @@ export default function QuestionForm({ examId, initialData, defaultSection, defa
               ref={passageRef}
               value={passageText}
               onChange={(e) => setPassageText(e.target.value)}
-              onPaste={handlePassagePaste}
+              onPaste={pasteMultiline}
               placeholder="Reading passage mətni buraya yazın..."
               rows={6}
               className="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1152d4]/30 focus:border-[#1152d4] resize-none font-mono"
@@ -446,7 +400,7 @@ export default function QuestionForm({ examId, initialData, defaultSection, defa
             ref={questionRef}
             value={questionText}
             onChange={(e) => setQuestionText(e.target.value)}
-            onPaste={handleQuestionPaste}
+            onPaste={pasteMultiline}
             placeholder="Sualı buraya yazın..."
             rows={4}
             className="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1152d4]/30 focus:border-[#1152d4] resize-none"
@@ -498,6 +452,7 @@ export default function QuestionForm({ examId, initialData, defaultSection, defa
                     type="text"
                     value={value}
                     onChange={(e) => setter(e.target.value)}
+                    onPaste={pasteSingleLine}
                     placeholder={`Variant ${key}`}
                     className="flex-1 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#1152d4]/30 focus:border-[#1152d4]"
                     required
@@ -620,7 +575,7 @@ export default function QuestionForm({ examId, initialData, defaultSection, defa
             ref={explanationRef}
             value={explanation}
             onChange={(e) => setExplanation(e.target.value)}
-            onPaste={handleExplanationPaste}
+            onPaste={pasteMultiline}
             placeholder="Bu sualın cavabını necə tapmaq olar..."
             rows={3}
             className="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1152d4]/30 focus:border-[#1152d4] resize-none"
