@@ -4,9 +4,6 @@ import createMiddleware from 'next-intl/middleware'
 import { routing } from './i18n/routing'
 
 const isAdminRoute = createRouteMatcher(['/admin(.*)'])
-// /payment is deliberately absent: the page renders for signed-out visitors and
-// offers the Clerk modal instead of bouncing them to the hosted Account Portal.
-// Auth is still enforced server-side in createTuitionPaymentSession().
 const isStudentRoute = createRouteMatcher([
   '/exam/:slug/take(.*)',
   '/en/exam/:slug/take(.*)',
@@ -28,7 +25,7 @@ const CRAWLER_UA = /bot|crawl|spider|slurp|facebookexternalhit|facebookcatalog|e
 
 export default clerkMiddleware(async (auth, req) => {
   // API routes must pass through untouched — no locale redirect, no auth redirect
-  // (Stripe webhooks and other API handlers handle their own auth)
+  // (API handlers handle their own auth)
   if (req.nextUrl.pathname.startsWith('/api')) {
     return NextResponse.next()
   }

@@ -39,9 +39,7 @@
     "vacancies": "Vakansiyalar",
     "ielts": "IELTS Hazırlığı",
     "sat": "SAT Hazırlığı",
-    "summer": "Yay Məktəbləri",
-    "paymentCta": "Ödənişinizi Onlayn Edin",
-    "paymentCtaDesc": "Ofisə gəlmədən təhlükəsiz ödəniş"
+    "summer": "Yay Məktəbləri"
   },
   "Hero": {
     "title1": "Bakıdan,",
@@ -76,7 +74,6 @@
   },
   "General": {
     "applyNow": "Müraciət et",
-    "payOnline": "Onlayn Ödəniş",
     "address": "Ünvan",
     "phone": "Telefon",
     "email": "Email",
@@ -923,7 +920,7 @@
         },
         "step2": {
           "title": "İmtahan Satın Al",
-          "desc": "Onlayn təhlükəsiz ödəniş. Bir dəfəlik ödəniş, limitsiz yenidən cəhd."
+          "desc": "Bir dəfəlik ödəniş, limitsiz yenidən cəhd."
         },
         "step3": {
           "title": "İmtahan Ver və Nəzərdən Keçir",
@@ -941,6 +938,9 @@
       "signIn": "Daxil ol",
       "signUp": "Qeydiyyat",
       "purchased": "Satın alınıb",
+      "paymentComingSoon": "Onlayn ödəniş tezliklə",
+      "paymentComingSoonDesc": "Yeni ödəniş sisteminə keçirik. İndi qeydiyyatdan keçmək üçün bizimlə əlaqə saxlayın, imtahanı hesabınızda aktivləşdirək.",
+      "contactToEnroll": "Qeydiyyat üçün əlaqə saxlayın",
       "unlocksOn": "İmtahan açılır",
       "continueExam": "İmtahanı davam et",
       "startExam": "İmtahana başla",
@@ -959,17 +959,6 @@
       "totalTime": "Ümumi vaxt",
       "previousAttempts": "Əvvəlki Cəhdlər",
       "attempt": "Cəhd",
-      "purchaseModal": {
-        "title": "Satın Almadan Əvvəl",
-        "physicalAttendanceWarning": "Fiziki iştirak məcburidir",
-        "physicalAttendanceDetail": "Bu gələcək imtahana aiddir. İmtahan günü mərkəzimizdə fiziki olaraq iştirak etməlisiniz. Giriş şifrəsi yalnız mərkəzdəki heyət tərəfindən veriləcəkdir — uzaqdan giriş qəbul edilmir.",
-        "term1": "Bu yalnız məşq (mock) imtahanıdır — College Board, British Council, ETS və ya hər hansı digər rəsmi sertifikasiya orqanı tərəfindən tanınmır.",
-        "term2": "Nəticəniz yalnız göstərici xarakter daşıyır; rəsmi imtahanda hər hansı nəticəni zəmanət vermir.",
-        "term3": "Bütün satışlar qətidir. Ödənişdən sonra geri qaytarılma həyata keçirilmir, istisna hallarda VaranColleges idarəçiliyi ilə əvvəlcədən razılaşma tələb olunur.",
-        "term4": "Adınız və e-poçtunuz yalnız imtahanın idarə edilməsi və dəstək məqsədləri üçün istifadə ediləcəkdir.",
-        "agreeButton": "Razıyam — Ödənişə Keç",
-        "cancelButton": "Ləğv et"
-      },
       "passwordGate": {
         "title": "İmtahan Şifrəsi Tələb Olunur",
         "description": "Başlamaq üçün mərkəzimizdə sizə verilən şifrəni daxil edin.",
@@ -1006,7 +995,6 @@
       "attemptHistory": "Cəhd Tarixi",
       "purchased": "Satın alınıb",
       "moreAttempts": "daha çox cəhd",
-      "paymentSuccess": "Ödəniş uğurla tamamlandı! İmtahanınız aşağıda mövcuddur.",
       "signOut": "Hesabdan çıx",
       "memberSince": "Üzvlük tarixi",
       "avgScore": "Orta Bal",
@@ -1066,28 +1054,9 @@
     "step1Title": "Qeydiyyat & Giriş",
     "step1Desc": "E-poçt və ya Google ilə 30 saniyə ərzində pulsuz hesab yaradın.",
     "step2Title": "İmtahan Alın",
-    "step2Desc": "Onlayn təhlükəsiz ödəniş. Limitsiz təkrar cəhdlər daxildir.",
+    "step2Desc": "Bir dəfəlik ödəniş. Limitsiz təkrar cəhdlər daxildir.",
     "step3Title": "İmtahan Verin & Nəzərdən Keçirin",
     "step3Desc": "Tam 4 modulu tamamlayın, sonra hər sualı ətraflı nəzərdən keçirin."
-  },
-  "Payment": {
-    "title": "Ödəniş Et",
-    "subtitle": "Aylıq təhsil haqqınızı təhlükəsiz şəkildə onlayn ödəyin",
-    "selectAmount": "Məbləği Seçin",
-    "customAmount": "Və ya öz məbləğinizi daxil edin (₼)",
-    "customAmountPlaceholder": "məs. 175",
-    "note": "Ödəniş qeydi (isteğe bağlı)",
-    "notePlaceholder": "məs. Aprel ayı aylıq ödənişi",
-    "payButton": "Stripe ilə Ödə",
-    "paying": "Ödəniş səhifəsinə yönləndirilirsiniz...",
-    "successBanner": "Ödəniş uğurla tamamlandı! Təşəkkür edirik.",
-    "cancelledBanner": "Ödəniş ləğv edildi. Yenidən cəhd edə bilərsiniz.",
-    "validationMin": "Minimum ödəniş ₼1-dir",
-    "validationMax": "Maksimum ödəniş ₼5.000-dir",
-    "signInTitle": "Davam etmək üçün daxil olun",
-    "signInSubtitle": "Ödəniş etmək üçün hesabınız olmalıdır — bu, ödənişi qeydinizə bağlamağa və sizə qəbz göndərməyə imkan verir.",
-    "signIn": "Daxil ol",
-    "signUp": "Qeydiyyat"
   },
   "CTA": {
     "title": "Məsləhətçi ilə Danışın",

@@ -1,6 +1,5 @@
 import { Link } from "@/i18n/routing";
 import Image from "next/image";
-import { CreditCard, ArrowRight } from "lucide-react";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/custom-icons";
 import { getTranslations } from "next-intl/server";
 
@@ -130,26 +129,6 @@ const Footer = async () => {
               </a>
             </div>
           </div>
-        </div>
-
-        {/* Payment CTA */}
-        <div className="my-7 rounded-lg border border-white/8 bg-white/3 px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="w-10 h-10 rounded-lg bg-white/6 border border-white/8 flex items-center justify-center shrink-0">
-              <CreditCard className="w-4.5 h-4.5 text-white/50" />
-            </div>
-            <div>
-              <p className="text-white font-semibold text-[13px]">{tFoot("paymentCta")}</p>
-              <p className="text-white/55 text-[12px] mt-0.5">{tFoot("paymentCtaDesc")}</p>
-            </div>
-          </div>
-          <Link
-            href="/payment"
-            className="shrink-0 inline-flex items-center gap-2 bg-white text-navy font-semibold text-[13px] px-5 py-2.5 rounded-md hover:bg-white/90 transition-colors"
-          >
-            {tFoot("paymentCta")}
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
         </div>
 
         {/* Bottom Bar */}

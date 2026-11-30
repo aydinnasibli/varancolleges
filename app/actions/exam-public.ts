@@ -152,7 +152,7 @@ export async function getUserPurchases(userId: string) {
 
   try {
     await dbConnect();
-    // Completed only. A pending row means the user opened Stripe Checkout and
+    // Completed only. A pending row means the user opened checkout and
     // has not paid — surfacing it let the dashboard offer "Start Exam" for an
     // unpaid exam, which take/page.tsx then refused.
     const purchases = await ExamPurchase.find({

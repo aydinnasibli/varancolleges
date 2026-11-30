@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import ExamNavbar from "@/components/exam/ExamNavbar";
 import Footer from "@/components/layout/Footer";
 import { Clock, BookOpen, CheckCircle, PenLine, Calculator, Calendar, Lock, AlertTriangle } from "lucide-react";
-import ExamPurchaseButton from "./ExamPurchaseButton";
 import TakeExamButton from "./TakeExamButton";
 import ExamAuthButtons from "./ExamAuthButtons";
 import { Link } from "@/i18n/routing";
@@ -343,8 +342,22 @@ export default async function ExamDetailPage({
                       )}
                     </div>
                   ) : (
-                    <div className="mb-5">
-                      <ExamPurchaseButton examId={exam._id} price={exam.price} isUpcoming={isUpcoming} />
+                    // Online checkout is offline while we move off Stripe. Staff
+                    // can still unlock the exam from Admin → Grant Access.
+                    <div className="space-y-3 mb-5">
+                      <div className="w-full bg-surface border border-border rounded-xl py-4 px-4 text-center">
+                        <Clock className="h-5 w-5 text-text-muted mx-auto mb-2" />
+                        <p className="text-sm text-navy font-semibold">{t("paymentComingSoon")}</p>
+                        <p className="text-xs text-text-secondary mt-1 leading-relaxed">
+                          {t("paymentComingSoonDesc")}
+                        </p>
+                      </div>
+                      <Link
+                        href="/contact"
+                        className="flex items-center justify-center gap-2 w-full bg-navy hover:bg-navy-light text-white py-3 rounded-xl text-sm font-semibold transition-colors"
+                      >
+                        {t("contactToEnroll")}
+                      </Link>
                     </div>
                   )}
 

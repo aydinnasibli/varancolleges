@@ -68,7 +68,6 @@ const nextConfig = {
       // Clerk already sets Cache-Control: private for authenticated sessions;
       // these rules guard unauthenticated hits (redirected to sign-in).
       ...both('profile',                          PRIVATE),
-      ...both('payment',                          PRIVATE),
       ...both('exam/:slug/take',                  PRIVATE),
       ...both('exam/:slug/results/:attemptId',    PRIVATE),
     ];

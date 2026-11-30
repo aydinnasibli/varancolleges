@@ -1,7 +1,6 @@
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { getUserPurchases, getUserAttempts } from "@/app/actions/exam-public";
-import { reconcilePendingExamPurchases } from "@/app/actions/stripe";
 import { isExamOpen } from "@/lib/exam-schedule";
 import ExamNavbar from "@/components/exam/ExamNavbar";
 import SignOutControl from "./SignOutControl";
@@ -52,23 +51,15 @@ function SubScore({ label, value }: { label: string; value?: number }) {
 
 export default async function ProfilePage({
   params,
-  searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ payment?: string }>;
 }) {
   const { userId } = await auth();
   if (!userId) redirect("/exam");
 
-  const [{ locale }, sp] = await Promise.all([params, searchParams]);
-  const paymentSuccess = sp.payment === "success";
+  const { locale } = await params;
 
   const dateLocale = locale === "az" ? "az-AZ" : "en-US";
-
-  // Stripe returns the buyer here before the webhook necessarily lands, so
-  // settle any pending purchase against Stripe first — otherwise a just-paid
-  // exam would be missing from the list below.
-  await reconcilePendingExamPurchases();
 
   const [user, t, purchasesResult, attemptsResult] = await Promise.all([
     currentUser(),
@@ -88,12 +79,6 @@ export default async function ProfilePage({
     <>
       <ExamNavbar />
       <main className="min-h-screen bg-white">
-        {paymentSuccess && (
-          <div className="bg-green-50 border-b border-green-200 py-3 px-6 text-center text-sm text-green-600 font-medium">
-            {t("paymentSuccess")}
-          </div>
-        )}
-
         {/* ── Profile header ──────────────────────────────────────────────── */}
         <section className="border-b border-border bg-gradient-to-b from-surface via-surface to-white">
           <div className="max-w-4xl mx-auto px-6 pt-10 pb-8">

@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      // Private/auth-only areas. Profile, payment and exam-taking pages are
+      // Private/auth-only areas. Profile and exam-taking pages are
       // left crawlable on purpose so bots can read their noindex tag.
       disallow: ['/admin', '/api/'],
     },

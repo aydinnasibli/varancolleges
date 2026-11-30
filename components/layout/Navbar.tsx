@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import { Link, usePathname } from "@/i18n/routing";
-import { Menu, X, Phone, Mail, Clock, CreditCard } from "lucide-react";
+import { Menu, X, Phone, Mail, Clock } from "lucide-react";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/custom-icons";
 import { cn } from "@/lib/utils";
 import { ApplicationModal } from "@/components/ui/ApplicationModal";
@@ -76,14 +76,6 @@ const Navbar = () => {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <Link
-              href="/payment"
-              className="flex items-center gap-2 text-[11px] text-white/60 font-semibold tracking-wide hover:text-white/85 transition-colors"
-            >
-              <CreditCard className="w-3 h-3" />
-              {tGen("payOnline")}
-            </Link>
-            <span className="w-px h-3 bg-white/10" aria-hidden="true" />
             <a
               href="https://wa.me/994771885050"
               target="_blank"

@@ -3,7 +3,7 @@
 import { Link } from "@/i18n/routing";
 import { SignInButton, SignUpButton, UserButton, useUser } from "@clerk/nextjs";
 import { usePathname } from "next/navigation";
-import { BookOpen, Phone, Mail, Clock, CreditCard, LayoutDashboard } from "lucide-react";
+import { BookOpen, Phone, Mail, Clock, LayoutDashboard } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
@@ -41,15 +41,6 @@ export default function ExamNavbar() {
               {tGen("workingHours")}
             </span>
           </div>
-
-          {/* Right: payment CTA */}
-          <Link
-            href="/payment"
-            className="flex items-center gap-1.5 text-xs font-semibold text-white hover:text-white/80 transition-colors"
-          >
-            <CreditCard className="h-3 w-3" />
-            {tGen("payOnline")}
-          </Link>
         </div>
       </div>
 

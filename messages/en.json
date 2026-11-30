@@ -39,9 +39,7 @@
     "vacancies": "Vacancies",
     "ielts": "IELTS Preparation",
     "sat": "SAT Preparation",
-    "summer": "Summer Schools",
-    "paymentCta": "Pay Your Tuition Online",
-    "paymentCtaDesc": "Secure payments — no need to visit the office"
+    "summer": "Summer Schools"
   },
   "Hero": {
     "title1": "From Baku,",
@@ -76,7 +74,6 @@
   },
   "General": {
     "applyNow": "Apply Now",
-    "payOnline": "Pay Online",
     "address": "Address",
     "phone": "Phone",
     "email": "Email",
@@ -923,7 +920,7 @@
         },
         "step2": {
           "title": "Purchase an Exam",
-          "desc": "Pay securely online. One-time payment with unlimited retakes included."
+          "desc": "One-time payment with unlimited retakes included."
         },
         "step3": {
           "title": "Take & Review",
@@ -941,6 +938,9 @@
       "signIn": "Sign In",
       "signUp": "Sign Up",
       "purchased": "Purchased",
+      "paymentComingSoon": "Online payment coming soon",
+      "paymentComingSoonDesc": "We're moving to a new payment system. To enroll now, contact us and we'll unlock this exam on your account.",
+      "contactToEnroll": "Contact us to enroll",
       "unlocksOn": "Exam unlocks on",
       "continueExam": "Continue Exam",
       "startExam": "Start Exam",
@@ -959,17 +959,6 @@
       "totalTime": "Total time",
       "previousAttempts": "Previous Attempts",
       "attempt": "Attempt",
-      "purchaseModal": {
-        "title": "Before You Purchase",
-        "physicalAttendanceWarning": "Physical attendance required",
-        "physicalAttendanceDetail": "This is an upcoming exam. To take it you must physically attend our education center on exam day. Your access password will be provided by staff at the center — remote access is not permitted.",
-        "term1": "This is a mock (practice) exam only and is not recognised by College Board, British Council, ETS, or any other official certification body.",
-        "term2": "Your score is indicative only and does not guarantee any outcome on the official exam.",
-        "term3": "All sales are final. No refunds are issued after purchase, except by prior arrangement with VaranColleges management.",
-        "term4": "Your name and email will be used solely for exam administration and support purposes.",
-        "agreeButton": "I Agree — Continue to Payment",
-        "cancelButton": "Cancel"
-      },
       "passwordGate": {
         "title": "Exam Password Required",
         "description": "Enter the password given to you at our education center to begin.",
@@ -1006,7 +995,6 @@
       "attemptHistory": "Attempt History",
       "purchased": "Purchased",
       "moreAttempts": "more attempts",
-      "paymentSuccess": "Payment successful! Your exam is now available below.",
       "signOut": "Sign Out",
       "memberSince": "Member since",
       "avgScore": "Avg Score",
@@ -1066,28 +1054,9 @@
     "step1Title": "Register & Sign In",
     "step1Desc": "Create a free account with your email or Google in under 30 seconds.",
     "step2Title": "Purchase an Exam",
-    "step2Desc": "Pay securely online. One-time payment with unlimited retakes included.",
+    "step2Desc": "One-time payment with unlimited retakes included.",
     "step3Title": "Take & Review",
     "step3Desc": "Sit the full 4-module test, then review every question in detail."
-  },
-  "Payment": {
-    "title": "Make a Payment",
-    "subtitle": "Pay your monthly tuition fee securely online",
-    "selectAmount": "Select Amount",
-    "customAmount": "Or enter custom amount (₼)",
-    "customAmountPlaceholder": "e.g. 175",
-    "note": "Payment Note (optional)",
-    "notePlaceholder": "e.g. April monthly payment",
-    "payButton": "Pay with Stripe",
-    "paying": "Redirecting to payment...",
-    "successBanner": "Payment successful! Thank you.",
-    "cancelledBanner": "Payment was cancelled. You can try again below.",
-    "validationMin": "Minimum payment is ₼1",
-    "validationMax": "Maximum payment is ₼5,000",
-    "signInTitle": "Sign in to continue",
-    "signInSubtitle": "You need an account to make a payment, so we can link it to your record and send you a receipt.",
-    "signIn": "Sign In",
-    "signUp": "Sign Up"
   },
   "CTA": {
     "title": "Talk to an Advisor",
